@@ -1,0 +1,44 @@
+{
+  "title": "点在动，角为什么不变？",
+  "source": "九年级数学 · 圆周角定理",
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "先猜一猜",
+      "lines": [{"id":"guess","text":"三角形的顶点在圆上滑动，这个角会越来越大吗？"}],
+      "steps": []
+    },
+    {
+      "id": "setup",
+      "name": "顶点在动，哪一段弧没变？",
+      "lines": [
+        {"id":"fixed","text":"固定圆上的两个点 A 和 B，把它们之间的劣弧涂成**蓝色**。"},
+        {"id":"slide","text":"让点 P 沿着另一段弧滑动。两条边都在转，角的读数却一直是**六十度**。"},
+        {"id":"why","text":"看清楚了吗？顶点虽然移动了，圆周角所对的始终是**同一段蓝弧**。"}
+      ],
+      "steps": [
+        {"lineId":"fixed","text":"固定弦 AB，观察蓝色的劣弧"},
+        {"lineId":"slide","latex":"\\angle APB = 60^\\circ"},
+        {"lineId":"why","text":"同弧所对的圆周角相等"}
+      ],
+      "customSceneFile": "inscribed-angle.tsx"
+    },
+    {
+      "id": "ending",
+      "name": "换到另一段弧上呢？",
+      "lines": [
+        {"id":"central","text":"蓝弧所对的圆心角是一百二十度，圆周角是它的**一半**。"},
+        {"id":"other","text":"如果把顶点换到底下的蓝弧上，角所对的就变成了上方的**优弧**。"},
+        {"id":"result","text":"这段优弧是二百四十度，新角就是**一百二十度**。同一条弦，要看清对的是哪段弧。"}
+      ],
+      "steps": [
+        {"lineId":"central","latex":"\\angle AOB=120^\\circ"},
+        {"lineId":"central","latex":"\\angle APB=\\tfrac12\\angle AOB=60^\\circ"},
+        {"lineId":"other","text":"顶点 Q 在劣弧上，所对的是优弧"},
+        {"lineId":"other","latex":"360^\\circ-120^\\circ=240^\\circ"},
+        {"lineId":"result","latex":"\\angle AQB=\\tfrac12 \\times 240^\\circ=120^\\circ"}
+      ],
+      "customSceneFile": "inscribed-angle.tsx"
+    }
+  ]
+}

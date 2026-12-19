@@ -1,0 +1,110 @@
+{
+  "title": "一条线，三个身份",
+  "source": "八年级数学 · 等腰三角形",
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "先想一想",
+      "lines": [
+        {"id": "ask", "text": "等腰三角形的顶角平分线，一定能把底边分成相等的两段吗？"}
+      ],
+      "steps": []
+    },
+    {
+      "id": "setup",
+      "name": "找出两边和夹角",
+      "lines": [
+        {"id": "given", "text": "看这个等腰三角形，两条蓝色的腰一样长。"},
+        {"id": "cut", "text": "从顶点 A 作**顶角平分线**，交底边于点 D，两个黄角就相等了。"},
+        {"id": "shared", "text": "再看中间这条绿线，它是左右两个三角形的**公共边**。"},
+        {"id": "sas", "text": "两条边和它们的夹角分别相等，根据**边角边**，这两个三角形全等。"}
+      ],
+      "steps": [
+        {"lineId":"given","latex":"AB=AC"},
+        {"lineId":"cut","latex":"\\angle BAD=\\angle CAD"},
+        {"lineId":"shared","latex":"AD=AD"},
+        {"lineId":"sas","latex":"\\triangle ABD \\cong \\triangle ACD"},
+        {"lineId":"sas","text":"判定依据　边角边"}
+      ],
+      "geometry": {
+        "points": [
+          {"id":"A","x":0,"y":4},
+          {"id":"B","x":-3,"y":0},
+          {"id":"C","x":3,"y":0},
+          {"id":"D","x":0,"y":0,"lineId":"cut"}
+        ],
+        "segments": [
+          {"a":"A","b":"B","color":"blue","lineId":"given"},
+          {"a":"A","b":"C","color":"blue","lineId":"given"},
+          {"a":"B","b":"C","lineId":"given"},
+          {"a":"A","b":"D","color":"green","lineId":"cut"},
+          {"a":"B","b":"D","lineId":"cut"},
+          {"a":"C","b":"D","lineId":"cut"}
+        ],
+        "circles": [],
+        "constraints": [
+          {"type":"equal_distance","a":"A","b":"B","c":"A","d":"C"},
+          {"type":"collinear","a":"B","b":"D","c":"C"},
+          {"type":"equal_distance","a":"B","b":"D","c":"C","d":"D"}
+        ],
+        "marks": [
+          {"type":"equal","a":"A","b":"B","color":"blue","lineId":"given"},
+          {"type":"equal","a":"A","b":"C","color":"blue","lineId":"given"},
+          {"type":"angle","a":"B","v":"A","b":"D","lineId":"cut"},
+          {"type":"angle","a":"C","v":"A","b":"D","lineId":"cut"}
+        ],
+        "highlights":[
+          {"type":"segment","a":"A","b":"D","lineId":"shared","color":"green"},
+          {"type":"triangle","a":"A","b":"B","c":"D","lineId":"sas","color":"blue"},
+          {"type":"triangle","a":"A","b":"C","c":"D","lineId":"sas","color":"green"}
+        ]
+      }
+    },
+    {
+      "id": "ending",
+      "name": "从全等读出结论",
+      "lines": [
+        {"id":"mid","text":"全等三角形的对应边相等，所以点 D 正好是**底边的中点**。"},
+        {"id":"right","text":"再看底边上的这两个角，它们相等，又拼成一个平角，所以各是九十度。"},
+        {"id":"three","text":"同一条线段，既平分顶角，又是底边上的中线和高。这就是**三线合一**。"}
+      ],
+      "steps":[
+        {"lineId":"mid","latex":"\\triangle ABD \\cong \\triangle ACD"},
+        {"lineId":"mid","latex":"BD=DC"},
+        {"lineId":"right","latex":"\\angle ADB=\\angle ADC=90^\\circ"},
+        {"lineId":"right","latex":"AD\\perp BC"},
+        {"lineId":"three","text":"顶角平分线 · 底边上的中线和高"}
+      ],
+      "geometry": {
+        "points": [
+          {"id":"A","x":0,"y":4},
+          {"id":"B","x":-3,"y":0},
+          {"id":"C","x":3,"y":0},
+          {"id":"D","x":0,"y":0}
+        ],
+        "segments": [
+          {"a":"A","b":"B","color":"blue","lineId":"mid"},
+          {"a":"A","b":"C","color":"blue","lineId":"mid"},
+          {"a":"B","b":"D","lineId":"mid"},
+          {"a":"D","b":"C","lineId":"mid"},
+          {"a":"A","b":"D","color":"green","lineId":"mid"}
+        ],
+        "circles": [],
+        "constraints": [
+          {"type":"equal_distance","a":"A","b":"B","c":"A","d":"C"},
+          {"type":"equal_distance","a":"B","b":"D","c":"C","d":"D"},
+          {"type":"collinear","a":"B","b":"D","c":"C"},
+          {"type":"perpendicular","a":"A","b":"D","c":"B","d":"C"}
+        ],
+        "marks": [
+          {"type":"angle","a":"B","v":"A","b":"D","lineId":"mid"},
+          {"type":"angle","a":"C","v":"A","b":"D","lineId":"mid"},
+          {"type":"equal","a":"B","b":"D","count":2,"lineId":"mid"},
+          {"type":"equal","a":"D","b":"C","count":2,"lineId":"mid"},
+          {"type":"rightAngle","a":"B","v":"D","b":"A","lineId":"right","color":"green"},
+          {"type":"rightAngle","a":"C","v":"D","b":"A","lineId":"right","color":"green"}
+        ]
+      }
+    }
+  ]
+}

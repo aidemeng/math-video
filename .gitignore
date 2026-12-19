@@ -1,0 +1,12 @@
+.DS_Store
+__MACOSX/
+.env
+.env.*
+node_modules/
+.venv/
+__pycache__/
+_user_meta.json
+.math-video-*/
+.tts-cache/
+output/
+*-video/
